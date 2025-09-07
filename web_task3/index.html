@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<script>
+function checkAnswer(answer) {
+  let result = document.getElementById("quiz-result");
+
+  if (answer === 4) {
+    result.innerText = "✅ Correct! Well done!";
+    result.style.color = "green";
+  } else {
+    result.innerText = "❌ Wrong! Try again.";
+    result.style.color = "red";
+  }
+}
+</script>
+<script>
+async function getJoke() {
+  let response = await fetch("https://official-joke-api.appspot.com/random_joke");
+  let data = await response.json();
+  document.getElementById("joke").innerText = data.setup + " - " + data.punchline;
+}
+</script>
+<body>
+  <header>
+    <h1>My Responsive Website</h1>
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Welcome</h2>
+      <p>This is a simple example of a responsive website.</p>
+    </section>
+    <section>
+  <h2>Quiz Time 🎯</h2>
+  <p>What is 2 + 2?</p>
+  <button onclick="checkAnswer(3)">3</button>
+  <button onclick="checkAnswer(4)">4</button>
+  <button onclick="checkAnswer(5)">5</button>
+
+  <p id="quiz-result"></p>
+</section>
+<section>
+  <h2>Random Joke Generator 😂</h2>
+  <button onclick="getJoke()">Get a Joke</button>
+  <p id="joke"></p>
+</section>
+
+
+  </main>
+
+  <footer>
+    <p>© 2025 My Website</p>
+  </footer>
+</body>
+</html>
